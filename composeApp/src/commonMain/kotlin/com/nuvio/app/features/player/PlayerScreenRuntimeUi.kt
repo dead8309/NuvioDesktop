@@ -1826,7 +1826,7 @@ private fun PlayerScreenRuntime.buildPlayerControlSubtitleSelection(): PlayerCon
                 )
 
                 is SubtitleSelectionOption.Addon -> {
-                    val title = languageLabelForCode(option.subtitle.language)
+                    val title = option.subtitle.title?.takeIf(String::isNotBlank) ?: languageLabelForCode(option.subtitle.language)
                     PlayerControlSubtitleOptionItem(
                         id = option.id,
                         languageKey = language.key,

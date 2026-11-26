@@ -136,6 +136,7 @@ private suspend fun parseAddonSubtitles(response: String, request: SubtitleAddon
         val url = obj.stringValue("url") ?: return@mapIndexedNotNull null
         val language = listOf("lang", "language", "languageCode", "locale", "label")
             .firstNotNullOfOrNull(obj::stringValue) ?: "unknown"
+        val label = listOf("label", "name", "title").firstNotNullOfOrNull(obj::stringValue)
         val addonProvidedId = obj.stringValue("id")
         AddonSubtitle(
             id = addonProvidedId ?: "${request.addonId}_$index",
@@ -148,7 +149,7 @@ private suspend fun parseAddonSubtitles(response: String, request: SubtitleAddon
             ),
             addonName = request.addonName,
             label = addonProvidedId?.takeIf { it != language && it != url },
-            title = obj.stringValue("label"),
+            title = label,
         )
     }
 }
