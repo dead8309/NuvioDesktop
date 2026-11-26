@@ -36,6 +36,8 @@ actual object PlayerSettingsStorage {
     private const val secondaryPreferredAudioLanguageKey = "secondary_preferred_audio_language"
     private const val preferredSubtitleLanguageKey = "preferred_subtitle_language"
     private const val secondaryPreferredSubtitleLanguageKey = "secondary_preferred_subtitle_language"
+    private const val subtitleSelectionRegexEnabledKey = "subtitle_selection_regex_enabled"
+    private const val subtitleSelectionRegexKey = "subtitle_selection_regex"
     private const val subtitleTextColorKey = "subtitle_text_color"
     private const val subtitleAppearanceKey = "subtitle_appearance"
     private const val assSubtitleStyleKey = "subtitle_ass_style"
@@ -142,6 +144,8 @@ actual object PlayerSettingsStorage {
         secondaryPreferredAudioLanguageKey,
         preferredSubtitleLanguageKey,
         secondaryPreferredSubtitleLanguageKey,
+        subtitleSelectionRegexEnabledKey,
+        subtitleSelectionRegexKey,
         subtitleTextColorKey,
         subtitleBackgroundColorKey,
         subtitleAppearanceKey,
@@ -470,6 +474,22 @@ actual object PlayerSettingsStorage {
         } else {
             defaults.setObject(language, forKey = key)
         }
+    }
+
+    actual fun loadSubtitleSelectionRegexEnabled(): Boolean? = loadBoolean(subtitleSelectionRegexEnabledKey)
+
+    actual fun saveSubtitleSelectionRegexEnabled(enabled: Boolean) {
+        saveBoolean(subtitleSelectionRegexEnabledKey, enabled)
+    }
+
+    actual fun loadSubtitleSelectionRegex(): String? {
+        val defaults = NSUserDefaults.standardUserDefaults
+        val key = ProfileScopedKey.of(subtitleSelectionRegexKey)
+        return defaults.stringForKey(key)
+    }
+
+    actual fun saveSubtitleSelectionRegex(regex: String) {
+        NSUserDefaults.standardUserDefaults.setObject(regex, forKey = ProfileScopedKey.of(subtitleSelectionRegexKey))
     }
 
     actual fun loadSubtitleTextColor(): String? {
@@ -1341,6 +1361,8 @@ actual object PlayerSettingsStorage {
         loadSecondaryPreferredAudioLanguage()?.let { put(secondaryPreferredAudioLanguageKey, encodeSyncString(it)) }
         loadPreferredSubtitleLanguage()?.let { put(preferredSubtitleLanguageKey, encodeSyncString(it)) }
         loadSecondaryPreferredSubtitleLanguage()?.let { put(secondaryPreferredSubtitleLanguageKey, encodeSyncString(it)) }
+        loadSubtitleSelectionRegexEnabled()?.let { put(subtitleSelectionRegexEnabledKey, encodeSyncBoolean(it)) }
+        loadSubtitleSelectionRegex()?.let { put(subtitleSelectionRegexKey, encodeSyncString(it)) }
         loadSubtitleTextColor()?.let { put(subtitleTextColorKey, encodeSyncString(it)) }
         loadSubtitleAppearance()?.let { put(subtitleAppearanceKey, encodeSyncString(it)) }
         loadAssSubtitleStyle()?.let { put(assSubtitleStyleKey, encodeSyncString(it)) }
@@ -1447,6 +1469,8 @@ actual object PlayerSettingsStorage {
         payload.decodeSyncString(secondaryPreferredAudioLanguageKey)?.let(::saveSecondaryPreferredAudioLanguage)
         payload.decodeSyncString(preferredSubtitleLanguageKey)?.let(::savePreferredSubtitleLanguage)
         payload.decodeSyncString(secondaryPreferredSubtitleLanguageKey)?.let(::saveSecondaryPreferredSubtitleLanguage)
+        payload.decodeSyncBoolean(subtitleSelectionRegexEnabledKey)?.let(::saveSubtitleSelectionRegexEnabled)
+        payload.decodeSyncString(subtitleSelectionRegexKey)?.let(::saveSubtitleSelectionRegex)
         payload.decodeSyncString(subtitleTextColorKey)?.let(::saveSubtitleTextColor)
         payload.decodeSyncString(subtitleAppearanceKey)?.let(::saveSubtitleAppearance)
         payload.decodeSyncString(assSubtitleStyleKey)?.let(::saveAssSubtitleStyle)

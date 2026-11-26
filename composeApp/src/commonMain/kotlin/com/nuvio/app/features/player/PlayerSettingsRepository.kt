@@ -51,6 +51,8 @@ data class PlayerSettingsUiState(
     val secondaryPreferredAudioLanguage: String? = null,
     val preferredSubtitleLanguage: String = SubtitleLanguageOption.NONE,
     val secondaryPreferredSubtitleLanguage: String? = null,
+    val subtitleSelectionRegexEnabled: Boolean = false,
+    val subtitleSelectionRegex: String = "",
     val subtitleStyle: SubtitleStyleState = SubtitleStyleState.DEFAULT,
     val assSubtitleStyle: SubtitleStyleState = SubtitleStyleState.DEFAULT,
     val streamReuseLastLinkEnabled: Boolean = false,
@@ -169,6 +171,8 @@ object PlayerSettingsRepository {
     private var secondaryPreferredAudioLanguage: String? = null
     private var preferredSubtitleLanguage = SubtitleLanguageOption.NONE
     private var secondaryPreferredSubtitleLanguage: String? = null
+    private var subtitleSelectionRegexEnabled = false
+    private var subtitleSelectionRegex = ""
     private var subtitleStyle = SubtitleStyleState.DEFAULT
     private var assSubtitleStyle = SubtitleStyleState.DEFAULT
     private var streamReuseLastLinkEnabled = false
@@ -274,6 +278,8 @@ object PlayerSettingsRepository {
         secondaryPreferredAudioLanguage = null
         preferredSubtitleLanguage = SubtitleLanguageOption.NONE
         secondaryPreferredSubtitleLanguage = null
+        subtitleSelectionRegexEnabled = false
+        subtitleSelectionRegex = ""
         subtitleStyle = SubtitleStyleState.DEFAULT
         assSubtitleStyle = SubtitleStyleState.DEFAULT
         streamReuseLastLinkEnabled = false
@@ -390,6 +396,9 @@ object PlayerSettingsRepository {
                 ?: SubtitleLanguageOption.NONE
         secondaryPreferredSubtitleLanguage =
             normalizeLanguageCode(PlayerSettingsStorage.loadSecondaryPreferredSubtitleLanguage())
+        subtitleSelectionRegexEnabled =
+            PlayerSettingsStorage.loadSubtitleSelectionRegexEnabled() ?: false
+        subtitleSelectionRegex = PlayerSettingsStorage.loadSubtitleSelectionRegex() ?: ""
         subtitleStyle = SubtitleStyleState(
             textColor = subtitleColorFromStorage(PlayerSettingsStorage.loadSubtitleTextColor())
                 ?: SubtitleStyleState.DEFAULT.textColor,
@@ -705,6 +714,22 @@ object PlayerSettingsRepository {
         secondaryPreferredSubtitleLanguage = normalized
         publish()
         PlayerSettingsStorage.saveSecondaryPreferredSubtitleLanguage(normalized)
+    }
+
+    fun setSubtitleSelectionRegexEnabled(enabled: Boolean) {
+        ensureLoaded()
+        if (subtitleSelectionRegexEnabled == enabled) return
+        subtitleSelectionRegexEnabled = enabled
+        publish()
+        PlayerSettingsStorage.saveSubtitleSelectionRegexEnabled(enabled)
+    }
+
+    fun setSubtitleSelectionRegex(regex: String) {
+        ensureLoaded()
+        if (subtitleSelectionRegex == regex) return
+        subtitleSelectionRegex = regex
+        publish()
+        PlayerSettingsStorage.saveSubtitleSelectionRegex(regex)
     }
 
     fun setSubtitleStyle(style: SubtitleStyleState) {
@@ -1451,6 +1476,8 @@ object PlayerSettingsRepository {
             secondaryPreferredAudioLanguage = secondaryPreferredAudioLanguage,
             preferredSubtitleLanguage = preferredSubtitleLanguage,
             secondaryPreferredSubtitleLanguage = secondaryPreferredSubtitleLanguage,
+            subtitleSelectionRegexEnabled = subtitleSelectionRegexEnabled,
+            subtitleSelectionRegex = subtitleSelectionRegex,
             subtitleStyle = subtitleStyle,
             assSubtitleStyle = assSubtitleStyle.copy(
                 stripSdh = subtitleStyle.stripSdh,

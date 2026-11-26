@@ -40,6 +40,7 @@ internal fun PlaybackSubtitleSettings(
 ) {
     var showPreferredSubtitleDialog by remember { mutableStateOf(false) }
     var showSecondarySubtitleDialog by remember { mutableStateOf(false) }
+    var showSubtitleSelectionRegexDialog by remember { mutableStateOf(false) }
     var showLibassRenderScaleDialog by remember { mutableStateOf(false) }
     var showLibassRenderModeDialog by remember { mutableStateOf(false) }
     Column(verticalArrangement = Arrangement.spacedBy(if (isTablet) 18.dp else 12.dp)) {
@@ -68,6 +69,27 @@ internal fun PlaybackSubtitleSettings(
                     isTablet = isTablet,
                     onClick = { showSecondarySubtitleDialog = true },
                 )
+                SettingsGroupDivider(isTablet = isTablet)
+                SettingsSwitchRow(
+                    title = stringResource(Res.string.settings_playback_automatic_subtitle_selection),
+                    description = stringResource(Res.string.settings_playback_automatic_subtitle_selection_description),
+                    checked = settings.subtitleSelectionRegexEnabled,
+                    enabled = !settings.externalPlayerEnabled || settings.externalPlayerForwardSubtitles,
+                    isTablet = isTablet,
+                    onCheckedChange = PlayerSettingsRepository::setSubtitleSelectionRegexEnabled,
+                )
+                if (settings.subtitleSelectionRegexEnabled) {
+                    SettingsGroupDivider(isTablet = isTablet)
+                    SettingsNavigationRow(
+                        title = stringResource(Res.string.settings_playback_preferred_subtitle_regex),
+                        description = settings.subtitleSelectionRegex.ifBlank {
+                            stringResource(Res.string.settings_playback_not_set)
+                        },
+                        enabled = !settings.externalPlayerEnabled || settings.externalPlayerForwardSubtitles,
+                        isTablet = isTablet,
+                        onClick = { showSubtitleSelectionRegexDialog = true },
+                    )
+                }
                 SettingsGroupDivider(isTablet = isTablet)
                 AutoSyncPlaybackSettingsRows(
                     isTablet = isTablet,
@@ -201,6 +223,17 @@ internal fun PlaybackSubtitleSettings(
                 showSecondarySubtitleDialog = false
             },
             onDismiss = { showSecondarySubtitleDialog = false },
+        )
+    }
+
+    if (showSubtitleSelectionRegexDialog) {
+        SubtitleSelectionRegexDialog(
+            initialRegex = settings.subtitleSelectionRegex,
+            onSave = { regex ->
+                PlayerSettingsRepository.setSubtitleSelectionRegex(regex)
+                showSubtitleSelectionRegexDialog = false
+            },
+            onDismiss = { showSubtitleSelectionRegexDialog = false },
         )
     }
 

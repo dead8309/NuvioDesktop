@@ -1216,6 +1216,15 @@
     <string name="settings_playback_preload_next_episode_description">Start searching for sources in the background before the next episode button appears.</string>
     <string name="settings_playback_preferred_audio_language">Preferred Audio Language</string>
     <string name="settings_playback_preferred_subtitle_language">Preferred Language</string>
+    <string name="settings_playback_automatic_subtitle_selection">Automatic Subtitle Selection</string>
+    <string name="settings_playback_automatic_subtitle_selection_description">Automatically select the first subtitle matching the preferred subtitle regex. Falls back to the first subtitle in your preferred language.</string>
+    <string name="settings_playback_preferred_subtitle_regex">Preferred Subtitle Regex</string>
+    <string name="settings_playback_subtitle_regex_matches_against">Matches against subtitle title, label, addon name, URL and id. Case insensitive. Example: dub|sdh</string>
+    <string name="settings_playback_subtitle_regex_placeholder">No pattern set. Example: dub|sdh</string>
+    <string name="settings_playback_subtitle_regex_preset_dub">Dub</string>
+    <string name="settings_playback_subtitle_regex_preset_sdh">SDH</string>
+    <string name="settings_playback_subtitle_regex_preset_cc">CC</string>
+    <string name="settings_playback_subtitle_regex_preset_forced">Forced</string>
     <string name="settings_playback_presets">Presets</string>
     <string name="settings_playback_regex_matches_against">Matches against stream name/title/description/addon/url. Example: 4K|2160p|Remux</string>
     <string name="settings_playback_regex_pattern">Regex Pattern</string>

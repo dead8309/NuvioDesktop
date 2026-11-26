@@ -233,10 +233,6 @@ internal fun StreamAutoPlayRegexDialog(
     onSave: (String) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    var regex by remember(initialRegex) { mutableStateOf(initialRegex) }
-    var regexError by remember { mutableStateOf<String?>(null) }
-
-    val invalidRegexPattern = stringResource(Res.string.settings_playback_invalid_regex_pattern)
     val presets = listOf(
         stringResource(Res.string.settings_playback_regex_preset_any_1080p) to "(2160p|4k|1080p)",
         stringResource(Res.string.settings_playback_regex_preset_quality_4k_remux) to "(2160p|4k|remux)",
@@ -252,13 +248,63 @@ internal fun StreamAutoPlayRegexDialog(
         stringResource(Res.string.settings_playback_regex_preset_no_cam_ts) to "^(?!.*\\b(cam|hdcam|ts|telesync)\\b).*$",
         stringResource(Res.string.settings_playback_regex_preset_no_remux_hdr) to "(?is)^(?!.*\\b(hdr|hdr10|dv|dolby|vision|hevc|remux|2160p)\\b).+$",
     )
+    RegexInputDialog(
+        initialRegex = initialRegex,
+        title = stringResource(Res.string.settings_playback_regex_pattern),
+        description = stringResource(Res.string.settings_playback_regex_matches_against),
+        placeholder = stringResource(Res.string.settings_playback_regex_placeholder),
+        presets = presets,
+        onSave = onSave,
+        onDismiss = onDismiss,
+    )
+}
+
+@Composable
+@OptIn(ExperimentalMaterial3Api::class)
+internal fun SubtitleSelectionRegexDialog(
+    initialRegex: String,
+    onSave: (String) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    val presets = listOf(
+        stringResource(Res.string.settings_playback_subtitle_regex_preset_dub) to "dub",
+        stringResource(Res.string.settings_playback_subtitle_regex_preset_sdh) to "sdh",
+        stringResource(Res.string.settings_playback_subtitle_regex_preset_cc) to "\\bcc\\b",
+        stringResource(Res.string.settings_playback_subtitle_regex_preset_forced) to "forced",
+    )
+    RegexInputDialog(
+        initialRegex = initialRegex,
+        title = stringResource(Res.string.settings_playback_preferred_subtitle_regex),
+        description = stringResource(Res.string.settings_playback_subtitle_regex_matches_against),
+        placeholder = stringResource(Res.string.settings_playback_subtitle_regex_placeholder),
+        presets = presets,
+        onSave = onSave,
+        onDismiss = onDismiss,
+    )
+}
+
+@Composable
+@OptIn(ExperimentalMaterial3Api::class)
+private fun RegexInputDialog(
+    initialRegex: String,
+    title: String,
+    description: String,
+    placeholder: String,
+    presets: List<Pair<String, String>>,
+    onSave: (String) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    var regex by remember(initialRegex) { mutableStateOf(initialRegex) }
+    var regexError by remember { mutableStateOf<String?>(null) }
+
+    val invalidRegexPattern = stringResource(Res.string.settings_playback_invalid_regex_pattern)
 
     DialogSurface(
         onDismissRequest = onDismiss,
-        title = stringResource(Res.string.settings_playback_regex_pattern),
+        title = title,
     ) {
         Text(
-            text = stringResource(Res.string.settings_playback_regex_matches_against),
+            text = description,
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -323,7 +369,7 @@ internal fun StreamAutoPlayRegexDialog(
                 decorationBox = { innerTextField ->
                     if (regex.isBlank()) {
                         Text(
-                            text = stringResource(Res.string.settings_playback_regex_placeholder),
+                            text = placeholder,
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
                         )

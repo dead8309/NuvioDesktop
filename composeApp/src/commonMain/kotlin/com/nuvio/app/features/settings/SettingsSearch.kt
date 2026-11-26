@@ -644,6 +644,7 @@ internal fun settingsSearchEntries(
             PlaybackSearchRow("subtitle-shadow", stringResource(Res.string.subtitle_shadow), stringResource(Res.string.subtitle_shadow_description)),
             PlaybackSearchRow("preferred-subtitles", stringResource(Res.string.settings_playback_preferred_subtitle_language)),
             PlaybackSearchRow("secondary-subtitles", stringResource(Res.string.settings_playback_secondary_subtitle_language)),
+            PlaybackSearchRow("subtitle-regex", stringResource(Res.string.settings_playback_preferred_subtitle_regex), stringResource(Res.string.settings_playback_automatic_subtitle_selection_description)),
         ),
     )
     addPlaybackRows(

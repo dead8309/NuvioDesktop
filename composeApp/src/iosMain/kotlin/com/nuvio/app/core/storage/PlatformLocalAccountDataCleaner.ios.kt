@@ -37,6 +37,8 @@ internal actual object PlatformLocalAccountDataCleaner {
         "secondary_preferred_audio_language",
         "preferred_subtitle_language",
         "secondary_preferred_subtitle_language",
+        "subtitle_selection_regex_enabled",
+        "subtitle_selection_regex",
         "subtitle_text_color",
         "subtitle_outline_enabled",
         "subtitle_font_size_sp",

@@ -49,6 +49,10 @@ internal expect object PlayerSettingsStorage {
     fun savePreferredSubtitleLanguage(language: String)
     fun loadSecondaryPreferredSubtitleLanguage(): String?
     fun saveSecondaryPreferredSubtitleLanguage(language: String?)
+    fun loadSubtitleSelectionRegexEnabled(): Boolean?
+    fun saveSubtitleSelectionRegexEnabled(enabled: Boolean)
+    fun loadSubtitleSelectionRegex(): String?
+    fun saveSubtitleSelectionRegex(regex: String)
     fun loadSubtitleTextColor(): String?
     fun saveSubtitleTextColor(colorHex: String)
     fun loadSubtitleBackgroundColor(): String?

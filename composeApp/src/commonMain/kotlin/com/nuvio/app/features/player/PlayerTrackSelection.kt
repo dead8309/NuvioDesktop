@@ -135,12 +135,14 @@ internal fun findPreferredSubtitleTrackIndex(
     targets: List<String>,
     mode: SubtitleAutoSelectionMode,
     selectedAudioTrack: AudioTrack? = null,
+    regex: Regex? = null,
 ): Int = findBestInternalSubtitleTrackIndex(
     tracks = tracks,
     targets = targets,
     forcedOnly = mode == SubtitleAutoSelectionMode.FORCED_ONLY,
     normalOnly = mode == SubtitleAutoSelectionMode.NORMAL_ONLY,
     selectedAudioTrack = selectedAudioTrack,
+    regex = regex,
 )
 
 internal fun findBestInternalSubtitleTrackIndex(
@@ -149,6 +151,7 @@ internal fun findBestInternalSubtitleTrackIndex(
     forcedOnly: Boolean = false,
     normalOnly: Boolean = false,
     selectedAudioTrack: AudioTrack? = null,
+    regex: Regex? = null,
 ): Int {
     for ((targetPosition, target) in targets.withIndex()) {
         if (forcedOnly) {
@@ -188,6 +191,12 @@ internal fun findBestInternalSubtitleTrackIndex(
             } else {
                 candidateIndexes
             }
+
+        if (regex != null) {
+            preferredCandidateIndexes.firstOrNull { index ->
+                matchesSubtitleSelectionRegex(tracks[index], regex)
+            }?.let { return it }
+        }
 
         if (preferredCandidateIndexes.size == 1) {
             if (normalizedTarget == "pt" || normalizedTarget == "es") {
